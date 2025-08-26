@@ -1,0 +1,26 @@
+# Cargo output
+/target/
+
+# Build artifacts from rustc/cargo
+*.rlib
+*.rmeta
+
+# Backup files
+*.swp
+*.swo
+*~
+
+# macOS system files
+.DS_Store
+
+# IDE/editor settings
+.idea/
+.vscode/
+*.iml
+
+# Environment files (don’t commit secrets!)
+.env
+.env.*
+
+# State file for your app (generated during runtime)
+tweet_state.json
