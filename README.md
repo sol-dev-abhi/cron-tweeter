@@ -1,12 +1,10 @@
-
-````markdown
 # cron-tweeter
 
 A small Rust CLI that tweets the next entry from `tweets.txt` (separated by lines containing only `---`) and stores progress in `tweet_state.json`.
 
 ## 1) Prereqs on an EC2 instance (Amazon Linux 2023)
 
-```bash
+````bash
 # Update base system
 sudo dnf -y update
 
@@ -21,7 +19,7 @@ rustup default stable
 # Verify
 rustc --version
 cargo --version
-````
+
 
 > For Ubuntu, replace the `dnf` line with `sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev git`.
 
@@ -32,7 +30,7 @@ cargo --version
 cd ~
 git clone <your-repo-url> cron-tweeter
 cd cron-tweeter
-```
+````
 
 ## 3) Configure credentials
 
@@ -87,18 +85,18 @@ chmod +x scripts/install_cron.sh
 
 This writes a crontab entry that:
 
-* cd’s into your app directory
-* loads Rust/cargo into PATH
-* loads `.env` if present
-* executes the prebuilt release binary
-* appends logs to `/var/log/cron-tweeter.log`
+- cd’s into your app directory
+- loads Rust/cargo into PATH
+- loads `.env` if present
+- executes the prebuilt release binary
+- appends logs to `/var/log/cron-tweeter.log`
 
 ## Operational notes
 
-* Concurrency: A file lock next to the state file prevents overlapping runs from clobbering state.
-* Idempotency: If all tweets are posted, the program exits cleanly without error.
-* Length check: A conservative 280-character guard avoids classic over-length posts. Adjust or remove if your account supports longer tweets.
-* Dry runs: Use `--dry-run` or `DRY_RUN=true` to verify parsing and state behavior without posting.
+- Concurrency: A file lock next to the state file prevents overlapping runs from clobbering state.
+- Idempotency: If all tweets are posted, the program exits cleanly without error.
+- Length check: A conservative 280-character guard avoids classic over-length posts. Adjust or remove if your account supports longer tweets.
+- Dry runs: Use `--dry-run` or `DRY_RUN=true` to verify parsing and state behavior without posting.
 
 ## CLI options
 
@@ -110,10 +108,10 @@ This writes a crontab entry that:
 
 ## Security & production tips
 
-* Keep the bearer token in a `.env` readable only by your user: `chmod 600 .env`.
-* Rotate tokens regularly; never commit `.env`.
-* Consider systemd timers instead of cron for more control and journald logs.
-* Add structured logging and retries w/ exponential backoff if desired.
+- Keep the bearer token in a `.env` readable only by your user: `chmod 600 .env`.
+- Rotate tokens regularly; never commit `.env`.
+- Consider systemd timers instead of cron for more control and journald logs.
+- Add structured logging and retries w/ exponential backoff if desired.
 
 ---
 
@@ -127,10 +125,10 @@ MIT
 
 ### Quickstart (TL;DR)
 
-1) Install Rust & deps → build → `cargo build --release`  
-2) Put your token in `.env` (or keep `DRY_RUN=true` for testing).  
-3) Edit `tweets.txt`.  
-4) Run `./scripts/run_once.sh`.  
+1) Install Rust & deps → build → `cargo build --release`
+2) Put your token in `.env` (or keep `DRY_RUN=true` for testing).
+3) Edit `tweets.txt`.
+4) Run `./scripts/run_once.sh`.
 5) `./scripts/install_cron.sh "$PWD"` to schedule every 30 min.
 
 ```
